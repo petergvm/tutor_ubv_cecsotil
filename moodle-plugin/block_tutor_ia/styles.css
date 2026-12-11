@@ -1,0 +1,1112 @@
+/* ============================================================
+   TUTOR IA - CECSOTIL
+   ============================================================ */
+
+#tutor-ia-container,
+.tutor-ia-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    color: #212529;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* ---- Header del chat ---- */
+.tutor-ia-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #ffffff;
+    border-radius: 12px 12px 0 0;
+    flex-shrink: 0;
+}
+
+.tutor-ia-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.tutor-ia-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.tutor-ia-header-btn {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.tutor-ia-fullscreen-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.tutor-ia-header-btn:hover,
+.tutor-ia-fullscreen-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.tutor-ia-header-btn:active,
+.tutor-ia-fullscreen-btn:active {
+    transform: scale(0.96);
+}
+
+.tutor-ia-btn-label {
+    display: none;
+}
+
+.tutor-ia-chip-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tutor-ia-chip-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.tutor-ia-chip-text strong {
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.tutor-ia-chip-text small {
+    display: none;
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-top: 2px;
+}
+
+.tutor-ia-history-section {
+    display: none;
+}
+
+/* ---- Workspace (modo compacto por defecto) ---- */
+.tutor-ia-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+}
+
+.tutor-ia-side-panel,
+.tutor-ia-chat-main {
+    display: contents;
+}
+
+.tutor-ia-admin {
+    order: 1;
+}
+
+.tutor-ia-section-filter-wrap {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#tutor-ia-messages {
+    order: 3;
+}
+
+.tutor-ia-quick-section {
+    order: 4;
+}
+
+.tutor-ia-input-area {
+    order: 5;
+}
+
+#tutor-ia-status {
+    order: 6;
+}
+
+.tutor-ia-select {
+    width: 100%;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-family: inherit;
+    color: #0f172a;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    box-sizing: border-box;
+}
+
+.tutor-ia-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.tutor-ia-upload-section-row {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 2px;
+}
+
+.tutor-ia-field-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tutor-ia-doc-section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    padding: 2px 8px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #dbeafe;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.tutor-ia-section-label {
+    display: none;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1e3a8a;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    align-items: center;
+    gap: 6px;
+}
+
+.tutor-ia-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+}
+
+.tutor-ia-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.tutor-ia-header-text strong {
+    display: block;
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+.tutor-ia-header-text small {
+    display: block;
+    font-size: 11px;
+    opacity: 0.85;
+    line-height: 1.2;
+}
+
+/* ---- Panel del docente ---- */
+.tutor-ia-admin {
+    background: #fef9e7;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.tutor-ia-admin-title {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: #92400e;
+    cursor: pointer;
+    padding: 4px 0;
+    margin: 0;
+    text-align: left;
+    user-select: none;
+}
+
+.tutor-ia-admin-title:focus-visible {
+    outline: 2px solid #d97706;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.tutor-ia-admin-title-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tutor-ia-svg-icon {
+    flex-shrink: 0;
+}
+
+.tutor-ia-admin-chevron {
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.tutor-ia-admin:not(.is-open) .tutor-ia-admin-chevron {
+    transform: rotate(-90deg);
+}
+
+.tutor-ia-admin-body {
+    display: none;
+    margin-top: 10px;
+}
+
+.tutor-ia-admin.is-open .tutor-ia-admin-body {
+    display: block;
+}
+
+.tutor-ia-notes-panel {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+}
+
+.tutor-ia-notes-panel .tutor-ia-admin-title,
+.tutor-ia-notes-panel .tutor-ia-doc-title {
+    color: #3730a3;
+}
+
+.tutor-ia-notes-panel .tutor-ia-admin-title:focus-visible {
+    outline-color: #4f46e5;
+}
+
+.tutor-ia-notes-hint {
+    font-size: 11px;
+    color: #4338ca;
+    margin: 0 0 8px;
+    line-height: 1.35;
+}
+
+/* ---- Formulario de subida ---- */
+.tutor-ia-upload-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding: 8px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 8px;
+}
+
+.tutor-ia-upload-form input[type="file"] {
+    display: none;
+}
+
+.tutor-ia-file-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #2563eb;
+    color: #ffffff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    margin: 0;
+    transition: background 0.15s;
+}
+
+.tutor-ia-file-label:hover {
+    background: #1e40af;
+}
+
+.tutor-ia-file-name {
+    flex: 1;
+    min-width: 120px;
+    font-size: 12px;
+    color: #6b7280;
+    font-style: italic;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---- Lista de documentos ---- */
+.tutor-ia-doc-section {
+    margin-top: 8px;
+}
+
+.tutor-ia-doc-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #92400e;
+    margin: 8px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tutor-ia-doc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tutor-ia-doc-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tutor-ia-doc-list::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 3px;
+}
+
+.tutor-ia-doc-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    transition: box-shadow 0.15s;
+}
+
+.tutor-ia-doc-item:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.tutor-ia-doc-name {
+    font-weight: 600;
+    font-size: 12px;
+    color: #111827;
+    word-break: break-word;
+}
+
+.tutor-ia-doc-meta {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.tutor-ia-delete {
+    align-self: flex-end;
+    padding: 4px 10px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.tutor-ia-delete:hover {
+    background: #fecaca;
+}
+
+.tutor-ia-empty {
+    font-size: 12px;
+    color: #9ca3af;
+    font-style: italic;
+    padding: 8px;
+    text-align: center;
+}
+
+/* ---- Chat ---- */
+.tutor-ia-messages {
+    height: 320px;
+    overflow-y: auto;
+    padding: 12px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tutor-ia-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tutor-ia-messages::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 3px;
+}
+
+.tutor-ia-welcome {
+    background: #eff6ff;
+    color: #1e40af;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    text-align: center;
+    border: 1px dashed #bfdbfe;
+}
+
+.tutor-ia-msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    word-wrap: break-word;
+    animation: tutor-ia-fade-in 0.2s ease-out;
+}
+
+@keyframes tutor-ia-fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.tutor-ia-msg > strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    opacity: 0.7;
+}
+
+.tutor-ia-msg-body strong {
+    font-weight: 700;
+}
+
+.tutor-ia-user {
+    align-self: flex-end;
+    background: #2563eb;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.tutor-ia-user > strong {
+    color: #ffffff;
+}
+
+.tutor-ia-tutor {
+    align-self: flex-start;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-bottom-left-radius: 4px;
+    color: #111827;
+}
+
+.tutor-ia-tutor > strong {
+    color: #1e3a8a;
+}
+
+/* ---- Acciones rápidas ---- */
+.tutor-ia-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tutor-ia-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.tutor-ia-chip:hover {
+    background: #dbeafe;
+    border-color: #93c5fd;
+    transform: translateY(-1px);
+}
+
+/* ---- Área de entrada ---- */
+.tutor-ia-input-area {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.tutor-ia-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    resize: none;
+    font-size: 13px;
+    font-family: inherit;
+    padding: 6px;
+    background: transparent;
+    max-height: 120px;
+    line-height: 1.4;
+}
+
+.tutor-ia-send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    flex-shrink: 0;
+}
+
+.tutor-ia-send:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+.tutor-ia-send:active {
+    transform: scale(0.95);
+}
+
+/* ---- Estado / thinking ---- */
+.tutor-ia-thinking,
+#tutor-ia-status {
+    font-size: 12px;
+    color: #6b7280;
+    min-height: 16px;
+    text-align: center;
+    font-style: italic;
+}
+
+.tutor-ia-status {
+    font-size: 12px;
+    margin-top: 4px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+    .tutor-ia-messages { height: 260px; }
+    .tutor-ia-msg { max-width: 92%; }
+    .tutor-ia-quick-actions { justify-content: center; }
+}
+
+.tutor-ia-doc-actions {
+    display: flex;
+    gap: 6px;
+    align-self: flex-end;
+    margin-top: 6px;
+}
+
+.tutor-ia-download {
+    padding: 4px 10px;
+    background: #d1fae5;
+    color: #065f46;
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tutor-ia-download:hover {
+    background: #a7f3d0;
+    color: #065f46;
+    text-decoration: none;
+}
+
+.tutor-ia-download i {
+    font-size: 11px;
+}
+
+/* ---- Fuentes citadas ---- */
+.tutor-ia-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.tutor-ia-source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    background: #f1f5f9;
+    color: #475569;
+    border-radius: 999px;
+    font-size: 11px;
+}
+
+.tutor-ia-source-badge.is-note {
+    background: #eef2ff;
+    color: #3730a3;
+    border: 1px solid #c7d2fe;
+}
+
+/* ---- Formato Markdown dentro del chat ---- */
+.tutor-ia-msg-body h3,
+.tutor-ia-msg-body h4 {
+    margin: 8px 0 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e3a8a;
+    line-height: 1.3;
+}
+
+.tutor-ia-msg-body h3:first-child,
+.tutor-ia-msg-body h4:first-child {
+    margin-top: 0;
+}
+
+.tutor-ia-msg-body p {
+    margin: 0 0 8px;
+}
+
+.tutor-ia-msg-body p:last-child {
+    margin-bottom: 0;
+}
+
+.tutor-ia-msg-body ul,
+.tutor-ia-msg-body ol {
+    margin: 4px 0 8px;
+    padding-left: 20px;
+}
+
+.tutor-ia-msg-body li {
+    margin-bottom: 4px;
+}
+
+.tutor-ia-msg-body code {
+    background: rgba(15, 23, 42, 0.08);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: Consolas, Monaco, monospace;
+}
+
+.tutor-ia-user .tutor-ia-msg-body code {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---- Burbuja animada de "pensando..." ---- */
+.tutor-ia-thinking-bubble {
+    background: #f8fafc;
+    border: 1px solid #dbeafe;
+}
+
+.tutor-ia-thinking-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #1e40af;
+    font-size: 13px;
+}
+
+.tutor-ia-typing-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tutor-ia-typing-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2563eb;
+    animation: tutor-ia-bounce 1.2s infinite ease-in-out;
+}
+
+.tutor-ia-typing-dots span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.tutor-ia-typing-dots span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes tutor-ia-bounce {
+    0%, 80%, 100% {
+        transform: scale(0.6);
+        opacity: 0.4;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.tutor-ia-send:disabled,
+.tutor-ia-chip:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ============================================================
+   MODO PANTALLA COMPLETA
+   ============================================================ */
+
+.tutor-ia-fullscreen-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+}
+
+#tutor-ia-container.is-fullscreen,
+.tutor-ia-container.is-fullscreen {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    gap: 0;
+    background: #ffffff;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-chat-header {
+    border-radius: 0;
+    padding: 14px 24px;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-header-btn {
+    display: inline-flex;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-btn-label {
+    display: inline;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-workspace {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    grid-template-rows: 1fr;
+    gap: 0;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px;
+    background: #f8fafc;
+    border-right: 1px solid #e2e8f0;
+    overflow-y: auto;
+    min-height: 0;
+    order: initial;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-section-filter-wrap,
+.tutor-ia-container.is-fullscreen .tutor-ia-quick-section,
+.tutor-ia-container.is-fullscreen .tutor-ia-history-section,
+.tutor-ia-container.is-fullscreen .tutor-ia-admin {
+    order: initial;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-section-label {
+    display: flex;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-quick-actions {
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-chip {
+    width: 100%;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-chip-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 16px;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-chip-text strong {
+    font-weight: 600;
+    font-size: 13px;
+    color: #0f172a;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-chip-text small {
+    display: block;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-chip:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1);
+}
+
+/* ---- Historial de conversaciones (pantalla completa) ---- */
+.tutor-ia-container.is-fullscreen .tutor-ia-history-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.tutor-ia-history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.tutor-ia-history-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 6px 8px;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.tutor-ia-history-item:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+}
+
+.tutor-ia-history-item.is-active {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.tutor-ia-history-open {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    padding: 2px 4px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tutor-ia-history-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tutor-ia-history-meta {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.tutor-ia-history-del {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.tutor-ia-history-del:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-admin {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin-bottom: 0;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-doc-list {
+    max-height: 260px;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-chat-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 20px 28px 16px;
+    background: #f8fafc;
+    gap: 12px;
+    order: initial;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-messages,
+.tutor-ia-container.is-fullscreen #tutor-ia-messages {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    padding: 24px;
+    gap: 14px;
+    order: initial;
+    max-width: 920px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-msg {
+    max-width: 78%;
+    font-size: 14px;
+    padding: 12px 16px;
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-input-area {
+    order: initial;
+    max-width: 920px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 10px 14px;
+    box-sizing: border-box;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.tutor-ia-container.is-fullscreen .tutor-ia-input {
+    font-size: 14px;
+}
+
+.tutor-ia-container.is-fullscreen #tutor-ia-status {
+    order: initial;
+    max-width: 920px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+    .tutor-ia-container.is-fullscreen .tutor-ia-workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+
+    .tutor-ia-container.is-fullscreen .tutor-ia-side-panel {
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+        max-height: 40vh;
+        padding: 12px 16px;
+    }
+
+    .tutor-ia-container.is-fullscreen .tutor-ia-quick-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .tutor-ia-container.is-fullscreen .tutor-ia-chip {
+        width: auto;
+        padding: 8px 12px;
+    }
+
+    .tutor-ia-container.is-fullscreen .tutor-ia-chip-text small {
+        display: none;
+    }
+
+    .tutor-ia-container.is-fullscreen .tutor-ia-chat-main {
+        padding: 12px 16px;
+    }
+}
